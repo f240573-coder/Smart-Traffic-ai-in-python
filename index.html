@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City Traffic & Emergency Response System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Smart City Traffic & Emergency Response AI System</h1>
+        <p>AI-Powered Traffic Management with ANN, CSP, and Search Algorithms</p>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Left Panel: Request Form -->
+            <section class="panel form-panel">
+                <h2>Submit Request</h2>
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label for="vehicleType">Vehicle Type</label>
+                        <select id="vehicleType" required>
+                            <option value="Ambulance">Ambulance</option>
+                            <option value="Fire_Truck">Fire Truck</option>
+                            <option value="Police_Car">Police Car</option>
+                            <option value="Civilian">Civilian</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Request Category</label>
+                        <select id="category" required>
+                            <option value="Route_Request">Route Request</option>
+                            <option value="Policy_Check">Policy Check</option>
+                            <option value="Control_Allocation_Request">Control Allocation</option>
+                            <option value="Emergency_Response_Request">Emergency Response</option>
+                            <option value="Integrated_City_Service_Request">Integrated City Service</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currentLocation">Current Location</label>
+                        <select id="currentLocation" required>
+                            <option value="A">A - Central Hospital</option>
+                            <option value="B">B - Main Fire Station</option>
+                            <option value="C">C - Police HQ</option>
+                            <option value="D">D - Downtown Intersection</option>
+                            <option value="E">E - Commercial Center</option>
+                            <option value="F">F - City Park</option>
+                            <option value="G">G - Industrial Zone</option>
+                            <option value="H">H - Residential Area North</option>
+                            <option value="I">I - School District</option>
+                            <option value="J">J - South Hospital</option>
+                            <option value="K">K - West Intersection</option>
+                            <option value="L">L - East Residential</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <select id="destination" required>
+                            <option value="A">A - Central Hospital</option>
+                            <option value="B">B - Main Fire Station</option>
+                            <option value="C">C - Police HQ</option>
+                            <option value="D">D - Downtown Intersection</option>
+                            <option value="E">E - Commercial Center</option>
+                            <option value="F">F - City Park</option>
+                            <option value="G">G - Industrial Zone</option>
+                            <option value="H">H - Residential Area North</option>
+                            <option value="I">I - School District</option>
+                            <option value="J">J - South Hospital</option>
+                            <option value="K">K - West Intersection</option>
+                            <option value="L">L - East Residential</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="severity">Severity (1-10): <span id="severityValue">5</span></label>
+                        <input type="range" id="severity" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeSensitivity">Time Sensitivity (1-10): <span id="timeSensitivityValue">5</span></label>
+                        <input type="range" id="timeSensitivity" min="1" max="10" value="5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trafficDensity">Traffic Density: <span id="trafficDensityValue">0.5</span></label>
+                        <input type="range" id="trafficDensity" min="0" max="100" value="50">
+                    </div>
+
+                    <button type="submit" id="submitBtn">Process Request</button>
+                </form>
+            </section>
+
+            <!-- Center Panel: City Map -->
+            <section class="panel map-panel">
+                <h2>City Network Map</h2>
+                <canvas id="cityMap" width="600" height="500"></canvas>
+                <div class="legend">
+                    <div class="legend-item"><span class="dot hospital"></span> Hospital</div>
+                    <div class="legend-item"><span class="dot fire-station"></span> Fire Station</div>
+                    <div class="legend-item"><span class="dot police"></span> Police Station</div>
+                    <div class="legend-item"><span class="dot intersection"></span> Intersection</div>
+                    <div class="legend-item"><span class="dot commercial"></span> Commercial</div>
+                    <div class="legend-item"><span class="dot other"></span> Other</div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Response -->
+            <section class="panel response-panel">
+                <h2>System Response</h2>
+                <div id="responseContainer">
+                    <div class="placeholder">Submit a request to see the response</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Panel: Module Status -->
+        <section class="panel modules-panel">
+            <h2>Module Execution Status</h2>
+            <div id="modulesContainer">
+                <div class="module-card inactive">
+                    <h3>Preprocessing</h3>
+                    <p>Input validation and normalization</p>
+                </div>
+                <div class="module-card inactive">
+                    <h3>ANN Priority</h3>
+                    <p>Neural network priority prediction</p>
+                </div>
+                <div class="module-card inactive">
+                    <h3>Knowledge Base</h3>
+                    <p>Rule-based policy checking</p>
+                </div>
+                <div class="module-card inactive">
+                    <h3>Search Navigation</h3>
+                    <p>BFS / UCS / A* pathfinding</p>
+                </div>
+                <div class="module-card inactive">
+                    <h3>CSP Scheduler</h3>
+                    <p>Signal control optimization</p>
+                </div>
+                <div class="module-card inactive">
+                    <h3>Response</h3>
+                    <p>Final aggregation</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Smart City AI System - Semester Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
